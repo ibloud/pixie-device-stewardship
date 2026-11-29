@@ -3,21 +3,30 @@
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   color: var(--ink); background: var(--paper); font-size: 112.5%; font-synthesis: none; line-height: 1.6;
   color-scheme: light;
-  --paper: #ddd0ba; --ink: #242321; --petrol: #285653; --ochre: #e8b949;
-  --plum: #705568; --muted: #57534d; --line: #817868; --surface: #e8ddca; --control-ink: #e8ddca;
+  /* Loptr Lab shared portfolio foundation: charcoal, violet, lilac, lime, rose. */
+  --paper: #171323; --ink: #fff3f7; --petrol: #65c5ce; --ochre: #e889b4;
+  --plum: #d9cbea; --muted: #c9bfd5; --line: #51435f; --surface: #282039; --control-ink: #171323;
+  --site-focus: #f2ad91;
 }
 
+:root[data-theme="light"] {
+  color-scheme: light;
+  --paper: #f8e8ef; --surface: #fff5f8; --ink: #30223a;
+  --muted: #594b61; --petrol: #176b78; --ochre: #b64278;
+  --plum: #594b61; --line: #c7adbf; --control-ink: #fff;
+  --site-focus: #744a9a;
+}
 /* System is the default; explicit choices override it without changing page CSS. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #151c1b; --surface: #202927; --ink: #eee8de;
-  --muted: #c7c4ba; --petrol: #a4d5c6; --line: #748780; --control-ink: #142521;
+  --paper: #171323; --surface: #282039; --ink: #fff3f7;
+  --muted: #c9bfd5; --petrol: #65c5ce; --ochre: #e889b4; --plum: #d9cbea; --line: #51435f; --control-ink: #171323; --site-focus: #f2ad91;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --paper: #151c1b; --surface: #202927; --ink: #eee8de;
-    --muted: #c7c4ba; --petrol: #a4d5c6; --line: #748780; --control-ink: #142521;
+    --paper: #171323; --surface: #282039; --ink: #fff3f7;
+    --muted: #c9bfd5; --petrol: #65c5ce; --ochre: #e889b4; --plum: #d9cbea; --line: #51435f; --control-ink: #171323; --site-focus: #f2ad91;
   }
 }
 .theme-control { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 1rem; color: var(--ink); }
@@ -143,3 +152,44 @@ footer strong { max-width: 22ch; }
 .guide-intro h2 { font-size: 1.25rem; }
 .guide-intro p { margin-bottom: 12px; }
 .guide-intro p:last-child { margin-bottom: 0; }
+
+
+/* Featured PLAY IT FORWARD adventure */
+.play-forward-feature { margin: 28px 0 36px; padding: clamp(22px,4vw,40px); border: 1px solid var(--line); border-top: 5px solid var(--ochre); border-radius: 10px; background: var(--surface); }
+.play-forward-kicker { text-transform: uppercase; letter-spacing: .1em; font-size: .8rem; font-weight: 750; color: var(--petrol); margin-bottom: 12px; }
+.play-forward-content { display: grid; grid-template-columns: minmax(0,1fr); gap: 28px; align-items: start; }
+.play-forward-feature h2 { font-size: clamp(2rem,5vw,3.2rem); margin: 0 0 8px; }
+.play-forward-lede { font-size: 1.25rem; font-weight: 700; color: var(--ink) !important; }
+.play-forward-feature p { color: var(--muted); }
+.play-forward-actions { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 20px; }
+.play-forward-actions a { min-height: 44px; display: inline-flex; gap: 8px; align-items: center; font-weight: 700; }
+.play-forward-primary { background: var(--petrol); color: var(--control-ink); padding: 12px 16px; border-radius: 6px; text-decoration: none; }
+.play-forward-card { width: 100%; padding: clamp(20px,3vw,30px); border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.play-forward-card-label { display: block; color: var(--petrol); font-size: .8rem; font-weight: 750; letter-spacing: .08em; }
+.play-forward-card h3 { margin: 10px 0; }
+.play-forward-card p { font-size: .95rem; }
+.play-forward-prompt { font-size: .95rem; }
+.play-forward-prompt ul { padding-left: 22px; }
+.play-forward-prompt li { margin: 8px 0; color: var(--muted); }
+.play-forward-card summary { min-height: 44px; }
+@media(max-width:700px) { .play-forward-content { grid-template-columns: 1fr; } .play-forward-feature { padding: 22px 18px; } .adventure-builder { grid-template-columns: 1fr; gap: 14px; } .adventure-builder label:nth-of-type(4),.adventure-builder label:nth-of-type(7),.adventure-builder .adventure-builder-actions,.adventure-builder .generated-label,.adventure-builder .generated-prompt,.adventure-builder .builder-note { grid-column: auto; } }
+
+/* Interactive PLAY IT FORWARD adventure builder */
+.adventure-builder { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px 20px; margin-top: 20px; }
+.adventure-builder label { display: grid; gap: 6px; font-weight: 650; font-size: .95rem; }
+.adventure-builder input,.adventure-builder textarea,.adventure-builder select { width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 5px; padding: 10px 12px; font: inherit; color: var(--ink); background: var(--surface); }
+.adventure-builder textarea { resize: vertical; }
+.adventure-builder label:nth-of-type(4),.adventure-builder label:nth-of-type(7),.adventure-builder .adventure-builder-actions,.adventure-builder .generated-label,.adventure-builder .generated-prompt,.adventure-builder .builder-note { grid-column: 1 / -1; }
+.adventure-builder .generated-prompt { width: 100%; }
+.adventure-builder .builder-note { margin: 0; }
+.adventure-builder input:focus-visible,.adventure-builder textarea:focus-visible,.adventure-builder select:focus-visible { outline: 3px solid var(--petrol); outline-offset: 3px; }
+.adventure-builder-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.adventure-builder-actions button { min-height: 44px; }
+.generated-label { margin-top: 6px; }
+.generated-prompt { background: var(--surface) !important; font-size: .9rem !important; line-height: 1.5; }
+.builder-note { margin: 0; color: var(--muted); font-size: .875rem; }
+@media(max-width:700px) { .adventure-builder-actions { flex-direction: column; align-items: stretch; } }
+
+
+/* Shared Field Notes publication components */
+.field-notes-page{max-width:1200px;margin:0 auto;padding:0 40px}.field-notes-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}.field-notes-brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}.field-notes-brand strong{display:block;font-size:1.4375rem;letter-spacing:.06em}.field-notes-brand small{display:block;color:var(--muted);font-size:.875rem}.field-notes-nav{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}.field-notes-nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}.field-notes-nav a[href="https://ibloud.github.io/ecosystem/"]{display:none}.breadcrumbs{display:none !important}.breadcrumbs ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}.breadcrumbs li+li:before{content:'›';padding-right:8px;color:var(--muted)}.breadcrumbs a{color:var(--petrol)}.field-note-content{max-width:900px;margin:0 auto;padding:28px 0 72px}.field-note-content .eyebrow{margin:0 0 16px}.field-note-content h1{margin:0 0 24px}.field-note-content .meta{color:var(--muted);font-size:.95rem}.field-note-content .lead{font-size:1.25rem;line-height:1.6}.field-note-content p,.field-note-content li{max-width:72ch}.field-note-content figure{margin:2em 0}.field-note-content figure img{display:block;width:100%;height:auto;border-radius:8px}.field-note-content figcaption{font-size:.875rem;color:var(--muted);margin-top:12px}.field-note-content h2{margin:2em 0 16px}.field-note-content h3{margin:1.7em 0 12px}.field-notes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:28px 0}.field-note-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:24px}.field-note-card h2{font-size:1.4rem;margin:8px 0 12px}.field-note-footer{border-top:1px solid var(--line);padding:24px 0 44px;color:var(--muted)}.skip-link{position:absolute;left:20px;top:-100px;padding:14px;background:var(--surface);z-index:10}.skip-link:focus{top:10px}@media(max-width:700px){.page,.field-notes-page{padding:0 20px}.field-note-content{padding-top:20px}.field-notes-header{align-items:flex-start;flex-direction:column}}

@@ -1,6 +1,6 @@
 # Contributing
 
-Read [AGENTS.md](AGENTS.md) first for the shared reading requirement, local authority, checks and existing-work/release boundaries. This route supplements the contribution requirements below.
+Read [AGENTS.md](AGENTS.md) first for shared guidance, local authority, checks and release boundaries.
 
 ## Mission and participation terms
 
