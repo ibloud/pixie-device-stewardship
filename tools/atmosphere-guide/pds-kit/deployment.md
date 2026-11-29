@@ -17,7 +17,7 @@ This is the low-risk route: create a new account on the PDS you control, rather 
 - [ ] Restrict SSH to trusted sources where possible; use key authentication.
 - [ ] Open only the ports required by the current official deployment (commonly 80/443; SSH access must be secured).
 - [ ] Add DNS records exactly as the provider and official PDS instructions require.
-- [ ] Verify DNS before running the installer. Its bundled Caddy service provisions TLS. Verify HTTPS after startup.
+- [ ] Verify DNS propagation and TLS before creating an account.
 - [ ] Run `scripts/pds-preflight.sh` to collect read-only system checks.
 - [ ] Download the pinned official installer with `scripts/prepare-installer.sh`, review its source and checksum, then run it only if you choose using `scripts/run-reviewed-installer.sh` (requires explicit typed confirmation and sudo). The official installer is interactive; read each prompt carefully.
 
@@ -41,6 +41,10 @@ This is the low-risk route: create a new account on the PDS you control, rather 
 - [ ] A test post/repository record is visible through a second compatible app or public resolver.
 - [ ] Backup is created and its contents are understood.
 - [ ] Restore procedure has been rehearsed or documented as not yet tested.
+
+## Optional independent inspection
+
+Use [PDSls](https://pds.ls/) to inspect public identity and representative records without signing in. Do not upload private archives or credentials. Spaces compatibility, permission enforcement and recovery require separate disposable-account tests; public browsing is not evidence of private-data protection.
 
 ## Official references
 
