@@ -117,3 +117,7 @@ Sharing plan: Atmosphere Community is excluded at the owner's request because it
 Suggested social copy (under 300 characters):
 
 Greetings, exploring the Atmosphere? Our open-source guide explains accounts, apps and migration choices. PIXIE’s role, consent boundaries and sources are explicit. Accessibility and factual corrections welcome: https://atmosphere.loptrlab.com/
+
+## PDSls resource review — November 28, 2026
+
+Updated the existing Build resource and restored the four developer resources from PR #36 against current main. Spaces is a research candidate, not a verified PIXIE integration. See the existing Beyond the Personal Data Server field note. No account or infrastructure change is implied.

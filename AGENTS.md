@@ -21,7 +21,7 @@ preserve behavior; do not invent precedence or relax a hold.
 
 ## Existing work
 
-Existing [tool discovery PR #36](https://github.com/ibloud/pixie-device-stewardship/pull/36), mail repair #35 and privacy issues #28–#30 are separate; no connector activation here.
+Merged [tool discovery PR #36](https://github.com/ibloud/pixie-device-stewardship/pull/36), mail repair #35 and privacy issues #28–#30 are separate; no connector activation here.
 
 ## Checks and release boundary
 

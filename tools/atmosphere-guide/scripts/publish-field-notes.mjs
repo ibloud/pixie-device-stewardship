@@ -10,6 +10,8 @@ await mkdir(path.dirname(publicCss), { recursive: true });
 await copyFile(sourceCss, publicCss);
 
 const breadcrumbData = {
+  "field-notes/what-can-we-leave-behind/index.html": [["Loptr Lab", "https://atmosphere.loptrlab.com/"], ["Field Notes", "https://atmosphere.loptrlab.com/field-notes/"], ["What Can We Leave Behind?", "https://atmosphere.loptrlab.com/field-notes/what-can-we-leave-behind/"]],
+  "field-notes/what-are-we-asking-people-to-pay-for/index.html": [["Loptr Lab", "https://atmosphere.loptrlab.com/"], ["Field Notes", "https://atmosphere.loptrlab.com/field-notes/"], ["What Are We Asking People to Pay For?", "https://atmosphere.loptrlab.com/field-notes/what-are-we-asking-people-to-pay-for/"]],
   "field-notes/beyond-the-personal-data-server/index.html": [["Loptr Lab", "https://atmosphere.loptrlab.com/"], ["Field Notes", "https://atmosphere.loptrlab.com/field-notes/"], ["Beyond the Personal Data Server", "https://atmosphere.loptrlab.com/field-notes/beyond-the-personal-data-server/"]],
   "field-notes/people-over-profit/index.html": [["Loptr Lab", "https://atmosphere.loptrlab.com/"], ["Field Notes", "https://atmosphere.loptrlab.com/field-notes/"], ["People Over Profit", "https://atmosphere.loptrlab.com/field-notes/people-over-profit/"]],
 
@@ -24,6 +26,8 @@ const breadcrumbData = {
 };
 
 const required = [
+  "field-notes/what-can-we-leave-behind/index.html",
+  "field-notes/what-are-we-asking-people-to-pay-for/index.html",
   "field-notes/beyond-the-personal-data-server/index.html",
   "field-notes/people-over-profit/index.html",
   "field-notes/protecting-creative-work-on-an-independent-budget/index.html",
