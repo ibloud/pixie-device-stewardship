@@ -121,3 +121,15 @@ Greetings, exploring the Atmosphere? Our open-source guide explains accounts, ap
 ## PDSls resource review — November 28, 2026
 
 Updated the existing Build resource and restored the four developer resources from PR #36 against current main. Spaces is a research candidate, not a verified PIXIE integration. See the existing Beyond the Personal Data Server field note. No account or infrastructure change is implied.
+
+## Independent diagnostics and account visibility — December 6, 2026
+
+- Added [bskycheck's independent guide collection](https://bskycheck.com/guides.php) to the existing Learn path, with attribution and a link to its moderation-label guide. Written guides reviewed; interactive map, sign-in and assistive-technology behavior not tested. No integration, endorsement or provider affiliation is implied.
+- Extended the existing Made Sick identity example rather than starting a separate guide or publishing a resolved case study prematurely.
+- **OBSERVED:** On December 6, the owner captured explicit suspension messages in mu.social and Bluesky. The October 7 migration confirmation recorded successful migration to Eurosky.
+- **ATTRIBUTED:** A diagnostic shared by bskycheck reports a Bluesky Moderation takedown, an active Eurosky PDS and continued relay carriage. A sexually suggestive label on a linked post preceded the takedown according to that report. Causation, the specific rule, affected record and duration are unconfirmed. No independent live PDS/relay verification is claimed.
+- **SELF-REPORTED:** The owner submitted a Bluesky appeal and corrected the earlier Eurosky inquiry. Official explanation remains outstanding. Do not attribute the decision to Eurosky or mu without further evidence.
+- **INTERPRETIVE:** Portable identity and repository hosting do not guarantee application visibility. Preserve evidence, retain the DID, distinguish hosting from moderation, and request the responsible service's review and authorized recovery/export procedures. No deletion or migration is proposed to circumvent moderation.
+- Private correspondence, screenshots containing unrelated personal information, credentials and the unverified flagged content are excluded from the public repository. Reassess the case when an official decision is available; do not treat this ongoing example as an adjudicated violation or a legal finding.
+
+Review scope: existing React resource row and identity section, with no CSS, dependency, authentication, hosting or navigation changes. Build, hosted preview and physical accessibility checks remain pending until actually performed. Source merge and deployment remain subject to existing governance.
