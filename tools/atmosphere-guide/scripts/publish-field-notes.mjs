@@ -10,6 +10,7 @@ await mkdir(path.dirname(publicCss), { recursive: true });
 await copyFile(sourceCss, publicCss);
 
 const breadcrumbData = {
+  "field-notes/what-the-cut-cost/index.html": [["Loptr Lab", "https://atmosphere.loptrlab.com/"], ["Field Notes", "https://atmosphere.loptrlab.com/field-notes/"], ["What the Cut Cost", "https://atmosphere.loptrlab.com/field-notes/what-the-cut-cost/"]],
   "field-notes/when-the-gatekeeper-sells-the-key/index.html": [["Loptr Lab", "https://atmosphere.loptrlab.com/"], ["Field Notes", "https://atmosphere.loptrlab.com/field-notes/"], ["When the Gatekeeper Sells the Key", "https://atmosphere.loptrlab.com/field-notes/when-the-gatekeeper-sells-the-key/"]],
   "field-notes/what-can-we-leave-behind/index.html": [["Loptr Lab", "https://atmosphere.loptrlab.com/"], ["Field Notes", "https://atmosphere.loptrlab.com/field-notes/"], ["What Can We Leave Behind?", "https://atmosphere.loptrlab.com/field-notes/what-can-we-leave-behind/"]],
   "field-notes/what-are-we-asking-people-to-pay-for/index.html": [["Loptr Lab", "https://atmosphere.loptrlab.com/"], ["Field Notes", "https://atmosphere.loptrlab.com/field-notes/"], ["What Are We Asking People to Pay For?", "https://atmosphere.loptrlab.com/field-notes/what-are-we-asking-people-to-pay-for/"]],
@@ -27,6 +28,7 @@ const breadcrumbData = {
 };
 
 const required = [
+  "field-notes/what-the-cut-cost/index.html",
   "field-notes/when-the-gatekeeper-sells-the-key/index.html",
   "field-notes/what-can-we-leave-behind/index.html",
   "field-notes/what-are-we-asking-people-to-pay-for/index.html",
