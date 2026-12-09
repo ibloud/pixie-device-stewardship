@@ -42,7 +42,9 @@ jobs:
           GH_TOKEN: ${{ secrets.ATMOSPHERE_DEPLOY_TOKEN }}
         run: |
           if [ -z "$GH_TOKEN" ]; then
-            echo "::error::Configure ATMOSPHERE_DEPLOY_TOKEN with Actions write access to ibloud/atmosphere-field-guide. Scheduled synchronization remains available."
-            exit 1
+            echo "::notice::Immediate Atmosphere dispatch not configured; scheduled synchronization remains active."
+            printf '%s\n' '### Atmosphere publication: scheduled' 'No dispatch token is configured. The destination workflow checks source main on its existing schedule; this is not confirmation of publication.' 'Verify the [destination workflow](https://github.com/ibloud/atmosphere-field-guide/actions/workflows/deploy.yml) and public source-version.json.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
           fi
           gh workflow run deploy.yml --repo ibloud/atmosphere-field-guide --ref main
+          printf '%s\n' '### Atmosphere publication: dispatch requested' 'The destination accepted the workflow request; production publication must still be verified.' >> "$GITHUB_STEP_SUMMARY"
