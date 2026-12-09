@@ -31,8 +31,15 @@ jobs:
       - name: Build guide and verify Field Notes publication
         working-directory: tools/atmosphere-guide
         run: npm ci && npm run build
+      - name: Test production release gate
+        run: python3 -m unittest discover -s tools/atmosphere-guide/scripts -p 'test_release_gate.py' -v
 
   notify-atmosphere-production:
+    name: Verify Atmosphere production release
+    timeout-minutes: 75
+    concurrency:
+      group: atmosphere-source-release
+      cancel-in-progress: true
     needs: [test, atmosphere-guide-build]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -48,3 +55,21 @@ jobs:
           fi
           gh workflow run deploy.yml --repo ibloud/atmosphere-field-guide --ref main
           printf '%s\n' '### Atmosphere publication: dispatch requested' 'The destination accepted the workflow request; production publication must still be verified.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Check out accepted source
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Reuse the reviewed destination publication verifier
+        uses: actions/checkout@v6
+        with:
+          repository: ibloud/atmosphere-field-guide
+          ref: 0e4a8096a188921e74ed011ab6a0497a1369b1ae
+          path: .atmosphere-publication-verifier
+          persist-credentials: false
+      - name: Verify accepted commit and every live article
+        run: |
+          python3 tools/atmosphere-guide/scripts/verify-live-release.py \
+            --verifier .atmosphere-publication-verifier/tools/verify-publication.py \
+            --source-root tools/atmosphere-guide/public --source "$GITHUB_SHA"
+          printf '%s\n' '### Atmosphere publication: verified' "Production serves source $GITHUB_SHA and every expected Field Notes route." >> "$GITHUB_STEP_SUMMARY"
