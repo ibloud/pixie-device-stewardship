@@ -141,3 +141,8 @@ Updated the existing Build resource and restored the four developer resources fr
 - **Post-recovery acceptance:** Confirm registered recovery email, revoke unfamiliar sessions and app passwords, review private and public account activity, independently resolve the PDS and verify visibility in other apps, and test authorized integrations without expanding their permissions. These are pending owner/provider checks, not completed tests. Preserve the original DID and avoid further migration as a recovery workaround.
 
 Review scope: existing React resource row and identity section, with no CSS, dependency, authentication, hosting or navigation changes. Build, hosted preview and physical accessibility checks remain pending until actually performed. Source merge and deployment remain subject to existing governance.
+
+
+### Related Field Note — December 9, 2026
+
+[When the Account Becomes the Attack Surface](../../tools/atmosphere-guide/field-notes/when-the-account-becomes-the-attack-surface.md) compares the confirmed Made-Sick security suspension with preliminary community reports about The Big Push’s Instagram, documents the evidence limits and proposes cross-provider recovery acceptance criteria. No common cause or perpetrator is established. Published route and build acceptance pending review.
