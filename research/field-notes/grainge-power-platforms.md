@@ -41,3 +41,6 @@ For each event, preserve a timeline, source links, source date, claim, confidenc
 The investigation should inform—but not dictate—our choices around Atmosphere, AT Protocol, PDS, hosting, distribution, and creator-owned systems. Our design test is whether we increase users' agency and portability, or reproduce the dependency we criticize.
 
 The guiding question: **Can infrastructure make success less dependent on surrendering control?**
+## Source boundaries, 12 December 2026
+
+Compare the [Holdings decision framework](https://github.com/ibloud/pixie-holdings/blob/c5d697c7ce4957e2433ab07b96728ba3039fe93e/research/strategic-history/lucian-grainge-simulation.md) with the [Mayhem creative inquiry](https://github.com/Loptr-Lab/veiled-dominion-engine/pull/67). The framework proposes how to investigate decisions. The creative inquiry raises questions about ambition. Neither supplies primary evidence for a factual finding about a person or a company. This draft remains unpublished.

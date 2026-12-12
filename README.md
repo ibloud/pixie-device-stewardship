@@ -1,5 +1,7 @@
 # PIXIE Device Stewardship
 
+Start with [AGENTS.md](AGENTS.md) and the [shared ecosystem instructions](https://github.com/ibloud/ibloud.github.io/blob/main/docs/ECOSYSTEM_INSTRUCTIONS.md). Project-specific privacy, security, licensing and release gates remain local.
+
 **Developers and technical reviewers:** [Start with the PIXIE developer testing guide](docs/DEVELOPER-TESTING.md) for reproducible software checks, current limitations, AT Protocol references, open issues and safe contribution boundaries. No personal data or hardware modification is required for the initial test phase.
 
 ## Loptr Lab mission and participation

@@ -42,6 +42,10 @@ This is the low-risk route: create a new account on the PDS you control, rather 
 - [ ] Backup is created and its contents are understood.
 - [ ] Restore procedure has been rehearsed or documented as not yet tested.
 
+## Optional independent inspection
+
+Use [PDSls](https://pds.ls/) to inspect public identity and representative records without signing in. Do not upload private archives or credentials. Spaces compatibility, permission enforcement and recovery require separate disposable-account tests; public browsing is not evidence of private-data protection.
+
 ## Official references
 
 - Self-hosting: https://atproto.com/guides/self-hosting
