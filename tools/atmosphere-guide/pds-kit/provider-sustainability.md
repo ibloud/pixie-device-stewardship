@@ -72,6 +72,10 @@ Assumptions for a transparent example:
 
 This is not a forecast. It shows why very cheap hosting is difficult to sustain when support and continuity are paid for. At these assumptions, contribution after variable cost and reserve is $10.50/customer; fixed costs plus labor are $1,050 at 100 customers, so break-even is approximately **100 customers**. If labor, storage, support or upstream costs are higher, break-even rises. If operator time is unpaid, apparent profit is misleading and the model is not self-sustaining.
 
+### Sensitivity check, 12 December 2026
+
+Using the original 23 November assumptions, each additional ten hours of monthly support costs $300. At 150 customers, that turns the illustrated $225 surplus into a $75 shortfall. At 250 customers the same change leaves $525. Measure actual support hours alongside restore tests before pricing a pilot. This calculation changes no historical inputs or quoted terms.
+
 ## Ten-year stewardship and reserves
 
 Every monthly bill should contribute to these separate obligations:

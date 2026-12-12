@@ -76,7 +76,7 @@ Extended the existing guide source in `tools/atmosphere-guide/src/App.jsx`; no s
 
 Primary references reviewed: https://standard.site/docs/implementations/ (pckt and reader implementations), https://about.leaflet.pub/ (Reader, discovery and AT Protocol/RSS subscriptions), https://hello.mu.social/ and https://bsky.app/profile/mu.social (official app description), https://docs.stream.place/docs/guides/start-streaming/quick-start/ (streaming). New entries carry their own review dates; older resource reviews are not silently refreshed. Cross-app discovery and account flows require separate verification and do not guarantee reach.
 
-Release order: review/merge the source PR, then run the existing `Deploy Atmosphere guide` workflow in `ibloud/atmosphere-field-guide`. Verify source-version.json matches the accepted source commit, Publish/Connect categories work, the example is readable at wide/narrow widths, and destination anchors resolve. iPad Safari/VoiceOver acceptance remains separate.
+Release order: review/merge the source PR; the existing destination schedule automatically reconciles source main. Immediate dispatch is optional and requires a separately provisioned, destination-scoped Actions-write credential. The source publication job reuses the pinned destination verifier and remains pending until the live manifest, source-version record, complete Field Notes route set and HTTP/content checks match the accepted commit. A superseding source job cancels the older publication job; an expired verification window fails rather than claiming publication. Manual destination dispatch is an emergency recovery option, not the normal publication process. Verify source-version.json matches the accepted source commit, Publish/Connect categories work, the example is readable at wide/narrow widths, and destination anchors resolve. iPad Safari/VoiceOver acceptance remains separate.
 
 ## Theme and onboarding review — October 24, 2026
 
@@ -117,3 +117,32 @@ Sharing plan: Atmosphere Community is excluded at the owner's request because it
 Suggested social copy (under 300 characters):
 
 Greetings, exploring the Atmosphere? Our open-source guide explains accounts, apps and migration choices. PIXIE’s role, consent boundaries and sources are explicit. Accessibility and factual corrections welcome: https://atmosphere.loptrlab.com/
+
+## PDSls resource review — November 28, 2026
+
+Updated the existing Build resource and restored the four developer resources from PR #36 against current main. Spaces is a research candidate, not a verified PIXIE integration. See the existing Beyond the Personal Data Server field note. No account or infrastructure change is implied.
+
+## Independent diagnostics and account visibility — December 6, 2026
+
+- Added [bskycheck's independent guide collection](https://bskycheck.com/guides.php) to the existing Learn path, with attribution and a link to its moderation-label guide. Written guides reviewed; interactive map, sign-in and assistive-technology behavior not tested. No integration, endorsement or provider affiliation is implied.
+- Extended the existing Made Sick identity example rather than starting a separate guide or publishing a resolved case study prematurely.
+- **OBSERVED:** On December 6, the owner captured explicit suspension messages in mu.social and Bluesky. The October 7 migration confirmation recorded successful migration to Eurosky.
+- **ATTRIBUTED:** A diagnostic shared by bskycheck reports a Bluesky Moderation takedown, an active Eurosky PDS and continued relay carriage. A sexually suggestive label on a linked post preceded the takedown according to that report. Causation, the specific rule, affected record and duration are unconfirmed. No independent live PDS/relay verification is claimed.
+- **SELF-REPORTED:** The owner submitted a Bluesky appeal and corrected the earlier Eurosky inquiry. Official explanation remains outstanding. Do not attribute the decision to Eurosky or mu without further evidence.
+- **INTERPRETIVE:** Portable identity and repository hosting do not guarantee application visibility. Preserve evidence, retain the DID, distinguish hosting from moderation, and request the responsible service's review and authorized recovery/export procedures. No deletion or migration is proposed to circumvent moderation.
+- Private correspondence, screenshots containing unrelated personal information, credentials and the unverified flagged content are excluded from the public repository. Reassess the case when an official decision is available; do not treat this ongoing example as an adjudicated violation or a legal finding.
+
+### Recovery update — December 9, 2026
+
+- **ATTRIBUTED:** Bluesky Customer Support identified a protective account-security suspension following a reported compromise, separate from the earlier email-verification issue. Eurosky confirmed it had not imposed the suspension. These provider positions are summarized with owner authorization; private correspondence and incident evidence remain excluded. The earlier third-party label observation does not establish the reason for enforcement or a content-policy violation.
+- **SELF-REPORTED:** The owner recovered access and changed the password using the provider's authorized forgot-password process. No account migration or recreation was required.
+- **OBSERVED:** On December 9 the [public Bluesky profile](https://bsky.app/profile/made-sick.org) displayed the original handle and DID (`did:plc:o6kuv3yieti2vqrb7ckmd5vg`). Current PDS/relay status and mu.social visibility were not independently verified by this check.
+- **Open security review:** Recovery is not proof of incident closure. The owner requested a joint provider review through the existing support thread. The cause and scope of compromise, session/credential invalidation and the recovery-flow behavior remain unverified. No exploitable vulnerability has been established; sensitive findings belong in the providers' private security channels.
+- **Post-recovery acceptance:** Confirm registered recovery email, revoke unfamiliar sessions and app passwords, review private and public account activity, independently resolve the PDS and verify visibility in other apps, and test authorized integrations without expanding their permissions. These are pending owner/provider checks, not completed tests. Preserve the original DID and avoid further migration as a recovery workaround.
+
+Review scope: existing React resource row and identity section, with no CSS, dependency, authentication, hosting or navigation changes. Build, hosted preview and physical accessibility checks remain pending until actually performed. Source merge and deployment remain subject to existing governance.
+
+
+### Related Field Note — December 9, 2026
+
+[When the Account Becomes the Attack Surface](../../tools/atmosphere-guide/field-notes/when-the-account-becomes-the-attack-surface.md) compares the confirmed Made-Sick security suspension with preliminary community reports about The Big Push’s Instagram, documents the evidence limits and proposes cross-provider recovery acceptance criteria. No common cause or perpetrator is established. Published route and build acceptance pending review.
