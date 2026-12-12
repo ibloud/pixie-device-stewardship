@@ -17,7 +17,7 @@ export async function runCli(argv,{scanner=createScanner(configuration()),output
       else throw new MailError('invalid_scan_argument',400);
     }
     const result=await scanner.scan(scope);
-    output(JSON.stringify({state:result.state,foldersCompleted:result.foldersCompleted,messages:result.messages,errorCodes:result.errors.map(e=>e.code)}));
+    output(JSON.stringify({state:result.state,receipt:result.receipt,foldersCompleted:result.foldersCompleted,messages:result.messages,errorCodes:result.errors.map(e=>e.code)}));
     return result.state==='complete'?0:1;
   }else if(command==='review')output(JSON.stringify(await scanner.page(Number(args[0]||0),Number(args[1]||50)),null,2));
   else if(command==='delete-data'){output(JSON.stringify(await scanner.deleteData(args.join(' '))));}

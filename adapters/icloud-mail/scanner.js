@@ -25,11 +25,12 @@ export function classify(subject=''){
   const rules=[['action-request',/\b(action required|response required|please respond|follow[ -]?up|request)\b/i],
     ['date-or-renewal',/\b(deadline|due|renewal|expires?|expiration)\b/i],
     ['payment-or-agreement',/\b(invoice|payment|contract|agreement|proposal)\b/i],
+    ['opportunity',/\b(opportunit(?:y|ies)|open call|apply by|submissions?|fellowship|last chance|closes? (?:today|tomorrow))\b/i],
     ['application-or-case',/\b(application|grant|appeal|hearing|case|ticket|verification)\b/i]];
   const signals=rules.filter(([,re])=>re.test(subject)).map(([name])=>name);
   const informational=/\b(paid|receipt|resolved|closed|completed|cancelled|canceled|newsletter|sale|discount)\b/i.test(subject);
   return {label:!signals.length?'no-subject-signal':informational?'possible-informational-match':'possible-review',
-    signals,confirmedObligation:false,basis:'Subject text only; not verified. Dates, amounts and obligations are not inferred.'};
+    signals,requiresThreadReview:signals.length>0,confirmedObligation:false,basis:'Subject text only; not verified. Review the full thread separately with authorization. No reply status, deadline, obligation or discard permission is inferred.'};
 }
 export function scanScope(input){
   if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).some(k=>!['folders','since','before','maxMessages'].includes(k)))throw new MailError('invalid_scan_scope',400);
@@ -100,31 +101,47 @@ export function createScanner(config=configuration(),{clientFactory=()=>createCl
           const previous=await load();const account=createHash('sha256').update(config.email.toLowerCase()).digest('hex');
           if(previous.account&&previous.account!==account)throw new MailError('index_account_mismatch');
           const records=new Map(previous.records.map(r=>[identity(r),r]));
+          const receipt=state.receipt={
+            accountScope:'single configured account',since:scope.since,before:scope.before,
+            maxPerFolder:scope.maxMessages,pagination:'one bounded UID search per folder',
+            coverage:'PARTIAL',folders:[]
+          };
           for(const folder of scope.folders){
+            // Match the caller's --folder order without logging mailbox names.
+            const entry={position:receipt.folders.length+1,matched:null,inspected:0,complete:false};
+            receipt.folders.push(entry);
             try{
               const staged=await session(async c=>{
                 const mailbox=await c.mailboxOpen(folder,{readOnly:true});
                 if(mailbox.readOnly!==true||!mailbox.uidValidity)throw new MailError('readonly_mailbox_not_confirmed');
                 const ids=await c.search({since:new Date(scope.since+'T00:00:00Z'),before:new Date(scope.before+'T00:00:00Z')},{uid:true});
+                if(Array.isArray(ids))entry.matched=ids.length;
                 if(!Array.isArray(ids)||ids.length>scope.maxMessages)throw new MailError('folder_limit_exceeded_narrow_dates',400);
                 if(!ids.length)return [];
                 if(ids.some(n=>!Number.isSafeInteger(n)||n<1))throw new MailError('invalid_uid_response');
                 const wanted=new Set(ids),rows=[];
+                if(wanted.size!==ids.length)throw new MailError('duplicate_uid_response');
                 for await(const msg of c.fetch(ids,{uid:true,envelope:true,internalDate:true},{uid:true})){
-                  if(!wanted.has(msg.uid))throw new MailError('unexpected_uid_response');
+                  entry.inspected++;
+                  if(!wanted.delete(msg.uid))throw new MailError('unexpected_uid_response');
                   const date=msg.internalDate instanceof Date?msg.internalDate:new Date(msg.internalDate);
                   if(!Number.isFinite(date.getTime())||date<new Date(scope.since)||date>=new Date(scope.before))throw new MailError('unexpected_date_response');
                   rows.push({folder,uidValidity:String(mailbox.uidValidity),uid:msg.uid,messageId:typeof msg.envelope?.messageId==='string'?msg.envelope.messageId.slice(0,2000):null,date:date.toISOString(),sender:(msg.envelope?.from||[]).map(s=>s.address).filter(s=>typeof s==='string').slice(0,20),subject:String(msg.envelope?.subject||'').slice(0,4000)});
                   if(rows.length>scope.maxMessages)throw new MailError('folder_limit_exceeded_narrow_dates');
                 }
+                if(wanted.size)throw new MailError('incomplete_uid_response');
                 return rows;
               });
               for(const r of staged)records.set(identity(r),r);
-              state.messages+=staged.length;state.foldersCompleted++;
-            }catch(e){state.errors.push({folder,code:e instanceof MailError?e.code:'imap_operation_failed'});}
+              entry.complete=true;state.messages+=staged.length;state.foldersCompleted++;
+            }catch(e){
+              entry.error=e instanceof MailError?e.code:'imap_operation_failed';
+              state.errors.push({folder,code:entry.error});
+            }
           }
           // Commit only completed folders; failures never replace their earlier records.
           if(state.foldersCompleted)await persist({schema:'pixie.mail-metadata/v1',account,generatedAt:new Date().toISOString(),records:[...records.values()]});
+          if(!state.errors.length)receipt.coverage='COMPLETE';
           state.state=state.errors.length?(state.foldersCompleted?'complete_with_errors':'failed'):'complete';
           return structuredClone(state);
         }catch(e){state.state='failed';throw e instanceof MailError?e:new MailError('index_update_failed_preserved');}

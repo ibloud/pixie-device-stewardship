@@ -121,3 +121,43 @@ test('actual start defaults to loopback and does not require credentials or cont
  assert.equal((await fetch(base+'/probe/folders',{headers})).status,503);assert.equal((await fetch(base+'/scan/candidates',{headers})).status,200);
  assert.equal((await stat(f.config.dataDir)).isDirectory(),true);
 });
+
+test('missing UID, cap and inaccessible folders give partial coverage without erasing prior records',async t=>{
+ const f=await fixture(t);
+ await f.scanner.scan(scope);
+ f.behavior.ids=[1,2];
+ f.messages[0].envelope.subject='Changed during partial scan';
+ const result=await f.scanner.scan({...scope,folders:['Archive','Broken']});
+ assert.equal(result.receipt.coverage,'PARTIAL');
+ assert.deepEqual(result.receipt.folders[0],{position:1,matched:2,inspected:1,complete:false,error:'incomplete_uid_response'});
+ assert.equal(result.receipt.folders[1].complete,false);
+ assert.equal((await f.scanner.page()).candidates[0].subject,'Invoice due');
+ const capped=await f.scanner.scan({...scope,maxMessages:1});
+ assert.equal(capped.receipt.coverage,'PARTIAL');
+ assert.equal(capped.receipt.folders[0].inspected,0);
+ assert.equal(capped.receipt.folders[0].matched,2);
+});
+
+test('review leads survive seen flags, promotional framing and folder differences without reply inference',async t=>{
+ const f=await fixture(t);
+ f.messages.splice(0,1,record(1,'Newsletter: fellowship closes tomorrow'),record(2,'Re: Follow up request'));
+ f.messages[0].flags.add('\\Seen');
+ f.messages[0].envelope.from=[{address:'promotion@example.invalid'}];
+ f.messages[1].internalDate=new Date('2026-10-01T01:00:00Z');
+ const input={...scope,folders:['Archive','Deleted','Junk','Sent']};
+ await f.scanner.scan(input);
+ const {receipt}=await f.scanner.scan(input);
+ assert.equal(receipt.coverage,'COMPLETE');
+ assert.equal(receipt.since,scope.since);
+ assert.equal(receipt.before,scope.before);
+ assert.equal(receipt.folders.length,4);
+ assert.ok(receipt.folders.every(x=>x.complete&&x.inspected===2));
+ assert.doesNotMatch(JSON.stringify(receipt),/example.invalid|Junk|Newsletter/);
+ const page=await f.scanner.page();
+ assert.equal(page.total,8);
+ for(const {classification:c} of page.candidates){
+  assert.equal(c.requiresThreadReview,true);
+  assert.equal(c.confirmedObligation,false);
+  assert.match(c.basis,/No reply status/);
+ }
+});

@@ -97,7 +97,15 @@ per folder are allowed (default 200). Repeat `--folder` to add a folder. If the
 message count exceeds the cap, that folder is not partially indexed: narrow the
 window. There is no whole-history mode or scan-on-GET.
 
-A scan prints counts and safe error codes only. `folders` and `review` deliberately
+A scan prints a receipt for the single configured account. Match each position to
+the order of the requested folders. It shows the date window, per-folder limit,
+matches, inspected records and any safe error code. PARTIAL means some coverage
+is missing, including when a fetch silently omits a UID. COMPLETE covers only
+the requested window and folders. Neither result establishes an empty inbox or
+a reply. Review the full thread separately with permission before acting.
+A promotional subject or sent copy can still be a lead. Distinct folder copies
+remain separate because a Message-ID alone cannot establish identity.
+ `folders` and `review` deliberately
 print private metadata to your terminal; do not capture them in shared logs.
 The adapter never logs upstream error messages, credentials, subjects, addresses
 or folder names. HTTP has no request logging or analytics.
