@@ -10,6 +10,7 @@ await mkdir(path.dirname(publicCss), { recursive: true });
 await copyFile(sourceCss, publicCss);
 
 const breadcrumbData = {
+  "field-notes/paying-billionaires-to-waste-your-time/index.html": [["Loptr Lab","https://atmosphere.loptrlab.com/"],["Field Notes","https://atmosphere.loptrlab.com/field-notes/"],["Paying Billionaires to Waste Your Time","https://atmosphere.loptrlab.com/field-notes/paying-billionaires-to-waste-your-time/"]],
   "field-notes/the-inheritance-of-inequality/index.html": [["Loptr Lab","https://atmosphere.loptrlab.com/"],["Field Notes","https://atmosphere.loptrlab.com/field-notes/"],["The Inheritance of Inequality — The Black Mirror We Built","https://atmosphere.loptrlab.com/field-notes/the-inheritance-of-inequality/"]],
   "field-notes/what-hurts-can-also-heal/index.html": [["Loptr Lab", "https://atmosphere.loptrlab.com/"], ["Field Notes", "https://atmosphere.loptrlab.com/field-notes/"], ["What Hurts Can Also Heal", "https://atmosphere.loptrlab.com/field-notes/what-hurts-can-also-heal/"]],
   "field-notes/when-the-account-becomes-the-attack-surface/index.html": [["Loptr Lab", "https://atmosphere.loptrlab.com/"], ["Field Notes", "https://atmosphere.loptrlab.com/field-notes/"], ["When the Account Becomes the Attack Surface", "https://atmosphere.loptrlab.com/field-notes/when-the-account-becomes-the-attack-surface/"]],
@@ -31,6 +32,7 @@ const breadcrumbData = {
 };
 
 const required = [
+  "field-notes/paying-billionaires-to-waste-your-time/index.html",
   "field-notes/the-inheritance-of-inequality/index.html",
   "field-notes/what-hurts-can-also-heal/index.html",
   "field-notes/when-the-account-becomes-the-attack-surface/index.html",
