@@ -10,6 +10,7 @@ await mkdir(path.dirname(publicCss), { recursive: true });
 await copyFile(sourceCss, publicCss);
 
 const breadcrumbData = {
+  "field-notes/accessibility-without-exposure/index.html": [["Loptr Lab","https://atmosphere.loptrlab.com/"],["Field Notes","https://atmosphere.loptrlab.com/field-notes/"],["Accessibility Without Exposure","https://atmosphere.loptrlab.com/field-notes/accessibility-without-exposure/"]],
   "field-notes/paying-billionaires-to-waste-your-time/index.html": [["Loptr Lab","https://atmosphere.loptrlab.com/"],["Field Notes","https://atmosphere.loptrlab.com/field-notes/"],["Paying Billionaires to Waste Your Time","https://atmosphere.loptrlab.com/field-notes/paying-billionaires-to-waste-your-time/"]],
   "field-notes/the-inheritance-of-inequality/index.html": [["Loptr Lab","https://atmosphere.loptrlab.com/"],["Field Notes","https://atmosphere.loptrlab.com/field-notes/"],["The Inheritance of Inequality — The Black Mirror We Built","https://atmosphere.loptrlab.com/field-notes/the-inheritance-of-inequality/"]],
   "field-notes/what-hurts-can-also-heal/index.html": [["Loptr Lab", "https://atmosphere.loptrlab.com/"], ["Field Notes", "https://atmosphere.loptrlab.com/field-notes/"], ["What Hurts Can Also Heal", "https://atmosphere.loptrlab.com/field-notes/what-hurts-can-also-heal/"]],
@@ -32,6 +33,7 @@ const breadcrumbData = {
 };
 
 const required = [
+  "field-notes/accessibility-without-exposure/index.html",
   "field-notes/paying-billionaires-to-waste-your-time/index.html",
   "field-notes/the-inheritance-of-inequality/index.html",
   "field-notes/what-hurts-can-also-heal/index.html",
