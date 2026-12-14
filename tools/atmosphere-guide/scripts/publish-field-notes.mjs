@@ -10,6 +10,7 @@ await mkdir(path.dirname(publicCss), { recursive: true });
 await copyFile(sourceCss, publicCss);
 
 const breadcrumbData = {
+  "field-notes/the-right-to-create-without-sacrificing-the-right-to-live/index.html": [["Loptr Lab","https://atmosphere.loptrlab.com/"],["Field Notes","https://atmosphere.loptrlab.com/field-notes/"],["The Right to Create Without Sacrificing the Right to Live","https://atmosphere.loptrlab.com/field-notes/the-right-to-create-without-sacrificing-the-right-to-live/"]],
   "field-notes/accessibility-without-exposure/index.html": [["Loptr Lab","https://atmosphere.loptrlab.com/"],["Field Notes","https://atmosphere.loptrlab.com/field-notes/"],["Accessibility Without Exposure","https://atmosphere.loptrlab.com/field-notes/accessibility-without-exposure/"]],
   "field-notes/paying-billionaires-to-waste-your-time/index.html": [["Loptr Lab","https://atmosphere.loptrlab.com/"],["Field Notes","https://atmosphere.loptrlab.com/field-notes/"],["Paying Billionaires to Waste Your Time","https://atmosphere.loptrlab.com/field-notes/paying-billionaires-to-waste-your-time/"]],
   "field-notes/the-inheritance-of-inequality/index.html": [["Loptr Lab","https://atmosphere.loptrlab.com/"],["Field Notes","https://atmosphere.loptrlab.com/field-notes/"],["The Inheritance of Inequality — The Black Mirror We Built","https://atmosphere.loptrlab.com/field-notes/the-inheritance-of-inequality/"]],
@@ -33,6 +34,7 @@ const breadcrumbData = {
 };
 
 const required = [
+  "field-notes/the-right-to-create-without-sacrificing-the-right-to-live/index.html",
   "field-notes/accessibility-without-exposure/index.html",
   "field-notes/paying-billionaires-to-waste-your-time/index.html",
   "field-notes/the-inheritance-of-inequality/index.html",
