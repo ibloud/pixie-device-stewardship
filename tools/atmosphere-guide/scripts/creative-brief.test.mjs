@@ -36,3 +36,14 @@ test('only the existing issue, optional Training paths, checkpoint and identity 
   assert.match(pilot, /self-reported.*submitted.*maintainer-reviewed/s);
   assert.match(pilot, /explicit portfolio display permission/);
 });
+
+test('portal exposes app discovery and working local destinations before hydration', () => {
+  assert.match(html, /<label>Search apps<input type="search"/);
+  assert.match(html, /<label>Category<select/);
+  assert.match(html, /8 of 8 shown/);
+  const ids = new Set(Array.from(html.matchAll(/ id="([^"]+)"/g), m => m[1]));
+  for (const [,id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(id), id);
+  for (const [,route] of html.matchAll(/href="(\/field-notes\/[^"]*)"/g)) {
+    assert.ok(readFileSync(new URL('../dist/client' + route + 'index.html', import.meta.url)).length);
+  }
+});
