@@ -113,6 +113,7 @@ Build a welcoming, achievable plan connecting the artist's music to real experie
  <h2 id="field-notes-title">Research, observations, and working notes</h2>
  <p>Long-form Field Notes live in their own publication—not embedded in this field guide. Read the Field Notes for essays on creative independence, infrastructure, ownership, and the Atmosphere.</p>
  <ul className="recent-notes">
+   <li><a href="/field-notes/creative-sovereignty/">Creative Sovereignty: Building Accessible Infrastructure for Independent Artists</a></li>
    <li><a href="/field-notes/we-already-have-the-infrastructure/">We Already Have the Infrastructure. Why Aren’t We Using It?</a></li>
    <li><a href="/field-notes/beyond-the-metaverse/">Beyond the Metaverse: Building Worlds Without Owning Their People</a></li>
    <li><a href="/field-notes/from-right-to-repair-to-right-to-participate/">From Right to Repair to Right to Participate: Rebuilding the Infrastructure of Live Music</a></li>
