@@ -38,6 +38,10 @@ The PDS is the identity, authorization, repository, and portable-record layer—
 
 Never serve untrusted game code from the PDS origin and then grant it access to PDS credentials. Keep game execution, PDS identity, and private companion persistence isolated.
 
+## Spatial simulation and the Atmosphere — December 15, 2026
+
+The historical SpatialOS distributed simulation model is comparative research, not a dependency selection. Improbable's current [technology overview](https://www.improbable.io/building) identifies MSquared and MML; [MSquared's event examples](https://msquared.io/blog/msquared-is-ready-for-business-heres-what-we-re-building-in-2025) include a BBC hybrid concert. Current commercial access, prices, API fit and actual accessibility are unverified. Keep AT Protocol identity and portable discovery metadata, PDS authorization, private storage, delivery, authoritative game state and optional spatial simulation isolated. No blockchain or wallet requirement follows from this comparison. DUET remains the browser accessibility artifact; its board elevation and fog experiments inform a possible future map-based game, not a migration. Reuse existing distribution proof and [DUET #24](https://github.com/Loptr-Lab/duet-solo-hackathon/issues/24) rather than add new storage or auth. For any future spatial service, evaluate rights, export, moderation, low-bandwidth accessible participation, hidden-information fairness, measured latency/concurrency and operating costs before adoption; preserve a non-3D route and provider exit. See the [Field Note](https://atmosphere.loptrlab.com/field-notes/beyond-the-metaverse/) (proposed publication route). No new purchase, deployment or integration authorized.
+
 ## Hosting strategy: hybrid, not all-or-nothing
 
 **Infrastructure Node 01 (owned or dedicated):** development/staging, private control-plane services, test environments, monitoring, internal automation, reproducible builds, and workloads that benefit from hardware ownership. It may later host low-risk public services if capacity, security, recovery, and connectivity are demonstrated.
