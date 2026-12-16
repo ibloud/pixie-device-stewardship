@@ -10,6 +10,7 @@ await mkdir(path.dirname(publicCss), { recursive: true });
 await copyFile(sourceCss, publicCss);
 
 const breadcrumbData = {
+  "field-notes/creative-sovereignty/index.html": [["Loptr Lab","https://atmosphere.loptrlab.com/"],["Field Notes","https://atmosphere.loptrlab.com/field-notes/"],["Creative Sovereignty: Building Accessible Infrastructure for Independent Artists","https://atmosphere.loptrlab.com/field-notes/creative-sovereignty/"]],
   "field-notes/we-already-have-the-infrastructure/index.html": [["Loptr Lab","https://atmosphere.loptrlab.com/"],["Field Notes","https://atmosphere.loptrlab.com/field-notes/"],["We Already Have the Infrastructure. Why Aren’t We Using It?","https://atmosphere.loptrlab.com/field-notes/we-already-have-the-infrastructure/"]],
   "field-notes/beyond-the-metaverse/index.html": [["Loptr Lab","https://atmosphere.loptrlab.com/"],["Field Notes","https://atmosphere.loptrlab.com/field-notes/"],["Beyond the Metaverse: Building Worlds Without Owning Their People","https://atmosphere.loptrlab.com/field-notes/beyond-the-metaverse/"]],
   "field-notes/from-right-to-repair-to-right-to-participate/index.html": [["Loptr Lab","https://atmosphere.loptrlab.com/"],["Field Notes","https://atmosphere.loptrlab.com/field-notes/"],["From Right to Repair to Right to Participate: Rebuilding the Infrastructure of Live Music","https://atmosphere.loptrlab.com/field-notes/from-right-to-repair-to-right-to-participate/"]],
@@ -37,6 +38,7 @@ const breadcrumbData = {
 };
 
 const required = [
+  "field-notes/creative-sovereignty/index.html",
   "field-notes/we-already-have-the-infrastructure/index.html",
   "field-notes/beyond-the-metaverse/index.html",
   "field-notes/from-right-to-repair-to-right-to-participate/index.html",
