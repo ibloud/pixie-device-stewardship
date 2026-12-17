@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readFile, stat, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -65,6 +65,22 @@ const required = [
   "field-notes/an-artist-should-be-a-node-not-a-tenant/index.html",
   "field-notes/your-infrastructure-is-a-business-decision/index.html",
 ];
+// Check every emitted Field Notes page, including articles not yet in the route list.
+const fieldNotes = path.join(client, "field-notes");
+for (const file of await readdir(fieldNotes, { recursive: true })) {
+  if (!file.endsWith(".html")) continue;
+  const html = (await readFile(path.join(fieldNotes, file), "utf8"))
+    .replace(/<!--[\s\S]*?-->|<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, "");
+  const tags = html.match(/<[a-z](?:[^"'<>]|"[^"]*"|'[^']*')*>/gi) ?? [];
+  const stylesheets = tags.filter(tag => /^<link\b/i.test(tag)
+    && /\srel\s*=\s*(?:"[^"]*\bstylesheet\b[^"]*"|'[^']*\bstylesheet\b[^']*'|stylesheet(?=\s|\/?>))/i.test(tag));
+  if (stylesheets.length !== 1
+    || !/\shref\s*=\s*["']\/assets\/atmosphere\.css(?:[?#][^"']*)?["']/i.test(stylesheets[0])
+    || tags.some(tag => /^<style\b/i.test(tag) || /\sstyle\s*=/i.test(tag))) {
+    throw new Error("Field Notes must use only the shared Atmosphere stylesheet, without page overrides: " + file);
+  }
+}
+
 for (const rel of required) {
   const file = path.join(client, rel);
   let html = await readFile(file, "utf8");
@@ -75,9 +91,6 @@ for (const rel of required) {
   await writeFile(file, html);
   if (!/<title>[^<]+<\/title>/i.test(html) || !/<h1\b/i.test(html)) {
     throw new Error("Field Notes page is missing a title or heading: " + rel);
-  }
-  if (!/href=["']\/assets\/atmosphere\.css(?:[?#][^"']*)?["']/i.test(html)) {
-    throw new Error("Field Notes page is not using the shared Atmosphere stylesheet: " + rel);
   }
   const refs = [...html.matchAll(/(?:href|src)=["']([^"']+)["']/g)].map((m) => m[1]);
   for (const ref of refs) {
