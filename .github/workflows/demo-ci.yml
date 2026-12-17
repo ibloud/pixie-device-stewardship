@@ -31,6 +31,12 @@ jobs:
       - name: Build guide and verify Field Notes publication
         working-directory: tools/atmosphere-guide
         run: npm ci && npm run build
+      - name: Install Chromium for rendered layout checks
+        working-directory: tools/atmosphere-guide
+        run: npx --no-install playwright install --with-deps --only-shell chromium
+      - name: Check rendered Atmosphere layouts
+        working-directory: tools/atmosphere-guide
+        run: npm run test:layout
       - name: Test production release gate
         run: python3 -m unittest discover -s tools/atmosphere-guide/scripts -p 'test_release_gate.py' -v
 
