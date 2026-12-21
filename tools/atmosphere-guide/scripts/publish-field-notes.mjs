@@ -10,6 +10,7 @@ await mkdir(path.dirname(publicCss), { recursive: true });
 await copyFile(sourceCss, publicCss);
 
 const breadcrumbData = {
+  "field-notes/state-of-revealing-the-veil/index.html": [["Loptr Lab","https://atmosphere.loptrlab.com/"],["Field Notes","https://atmosphere.loptrlab.com/field-notes/"],["State of Revealing the Veil","https://atmosphere.loptrlab.com/field-notes/state-of-revealing-the-veil/"]],
   "field-notes/the-exit-is-still-open/index.html": [["Loptr Lab","https://atmosphere.loptrlab.com/"],["Field Notes","https://atmosphere.loptrlab.com/field-notes/"],["The Exit Is Still Open: Testing a Flashback Before Shooting More","https://atmosphere.loptrlab.com/field-notes/the-exit-is-still-open/"]],
   "field-notes/talent-is-not-the-problem/index.html": [["Loptr Lab","https://atmosphere.loptrlab.com/"],["Field Notes","https://atmosphere.loptrlab.com/field-notes/"],["Talent Is Not the Problem: Who Finances Opportunity?","https://atmosphere.loptrlab.com/field-notes/talent-is-not-the-problem/"]],
   "field-notes/creative-sovereignty/index.html": [["Loptr Lab","https://atmosphere.loptrlab.com/"],["Field Notes","https://atmosphere.loptrlab.com/field-notes/"],["Creative Sovereignty: Building Accessible Infrastructure for Independent Artists","https://atmosphere.loptrlab.com/field-notes/creative-sovereignty/"]],
@@ -40,6 +41,7 @@ const breadcrumbData = {
 };
 
 const required = [
+  "field-notes/state-of-revealing-the-veil/index.html",
   "field-notes/the-exit-is-still-open/index.html",
   "field-notes/talent-is-not-the-problem/index.html",
   "field-notes/creative-sovereignty/index.html",
