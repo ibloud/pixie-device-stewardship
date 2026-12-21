@@ -8,6 +8,10 @@ This kit is research and starter documentation, not a one-click migration utilit
 
 Daddy's Little Mortis (daddyslittlemortis.com) is the first reference deployment. The domain has intentionally not been used as an Atmosphere custom handle before this project. We will record actual provider choice, DNS, deployment, verification and costs as we test; the kit does not claim a successful production migration yet.
 
+## Game saves are a separate proof
+
+The [Veiled Dominion / GameXcel checkpoint specification](../../../docs/INFRASTRUCTURE-ARCHITECTURE.md#veiled-dominion--gamexcel-atmosphere-checkpoint-proof--21-december-2026) tests an optional, synthetic save on an existing AT test account. Local replay is not PDS save and restore. Standard repository records are public; never use real playtester data to prove this path. This is not part of the Daddy’s Little Mortis host or migration setup, and no provider or domain change is required.
+
 ## Principles
 
 - People over profit; accessibility first.
