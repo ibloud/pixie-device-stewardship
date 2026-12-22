@@ -81,6 +81,44 @@ For future events, negotiate artist-controlled event information and opt-in audi
 
 Play It Forward and the Road to Wembley experience remain independent of Ren's participation and concert admission. This is Loptr Lab's independent troubleshooting analysis, not a statement on behalf of Ren, the venue or any promoter. No alternative booking, partnership or connection between ticketing difficulties and unrelated account-security incidents is established.
 
+## December 22, 2026 update — From page to play: the author-owned studio
+
+The Artist Node principle also applies to writers. An author should be able to develop a book, cultivate their existing audience, and choose which screen, audio and interactive rights to license. The next step is a **proposed interoperability pilot**, not another writing platform.
+
+[Book in a Box's origin story](https://scribemedia.com/our-origin) describes an interview-led writing service; [Wattpad WEBTOON Studios' Boot Camp announcement](https://about.webtoon.com/press-release/77) identifies a separate film-rights acquisition. [50 Ways' legal learning case](https://50ways.loptrlab.com/docs/battle-the-beast-legal-pathways.html#the-cost-of-an-unwritten-agreement) and [contest comparison](https://50ways.loptrlab.com/research/competition-entry-rights.html#from-fan-fiction-to-an-owned-production) teach why authors must retain contribution records, review prior publishing agreements, and distinguish public fandom from authority to adapt or distribute. Scribe's [current company history](https://scribemedia.com/is-scribe-media-the-same-company) also demonstrates why provider continuity, milestone delivery and author-controlled exports matter. No relationship with these companies is asserted.
+
+### Offprint — a portable serial publication
+
+[Offprint](https://offprint.app/) supports serial fiction and other independent writing, a free basic publishing plan, and author-linked public AT Protocol records. Its [terms](https://offprint.app/terms) (March 28, 2026) describe retained intellectual-property ownership and a service-operation license. Reader-funded monetization is on the roadmap; do not assume it is live. Contact via the verified [Offprint Bluesky account](https://bsky.app/profile/did:plc:pgjkomf37an4czloay5zeth6).
+
+1. Confirm the author controls the exact chapter, media, and publishing rights; create or select an existing publication with the author's approved AT identity.
+2. In the editor, draft one rights-cleared chapter or original excerpt. Add an explicit episode number, a Start Here link, and the canonical author-owned story URL. Link the original playable companion, not an unauthorized upload.
+3. Preview, review source/credit and disclosure, then publish only on the author's approval. Invite an active choice to follow the story; do not require a purchase or consent to a future production.
+4. Check visibility in Offprint and another compatible reader. Preserve the public document ID and source version, and retain an author-controlled copy. The test should still work for a reader who arrives after the first chapter.
+
+### Leaflet — collaborative development and companion reading
+
+The [Leaflet manual](https://about.leaflet.pub/) documents block-based pages, media, edit/view sharing, publications and portable subscriptions. Publication settings include previous/next navigation and visibility controls. Its [team](https://bsky.app/profile/did:plc:btxrwcaeyodrap5mnjw2fvmz) welcomes feedback at [contact@leaflet.pub](mailto:contact@leaflet.pub).
+
+1. Create a small sample Leaflet using fictional, public-safe material. Use a view link for readers and an edit link only for authorized collaborators; a bearer edit link is not a confidential contract repository.
+2. Use a linear reading page and a subpage for public-safe storyboard context, an authorized video link, or a branch map. Link to the existing Ink experience rather than duplicating the runtime.
+3. For a public serial, connect the author's existing AT identity, start a publication or publish a standalone Leaflet, and preview the reading order, previous/next settings and captioned or text alternatives. Publish only with the author's approval.
+4. Export or retain a copy of the approved source plus supporting files, then check cross-app discovery and recovery. The manual's longevity commitment describes export and recovery if the hosted product shuts down; verify current export behavior before relying on it.
+
+### One shared test, not two competing platforms
+
+Use [Standard.site](https://standard.site/docs/introduction/)'s publication, document and subscription metadata for discovery. The actual story, contract and approval records remain with their respective owners. Public [AT Protocol repositories](https://atproto.com/specs/repository) are not private storage: unpublished memoir interviews, contracts, private choices and sensitive learner data stay outside them. Deleting a public record cannot recall all copies. Existing Story Lab provides the [playable catalogue proof](https://mreazy.loptrlab.com/THE-LONG-GAME.html); 50 Ways provides the [author-owned training and financial test](https://50ways.loptrlab.com/research/competition-entry-rights.html#author-owned-development-and-audience-cultivation). No new schema or custom integration is required for a first link test.
+
+For one rights-cleared original chapter and its companion, test five things: canonical author and publication attribution; deterministic chapter order and catch-up from a direct link; reader access without payment; accessible keyboard, readable text and a native VoiceOver tester's future check; and how a writer takes a copy and stops. Use the author's own existing YouTube channel only with permission, organize related videos in an editorially coherent series, compare returning viewers and retention to a documented baseline, and use aggregate opt-in feedback. Record actual labor, rights costs and cleared receipts in the existing waterfall rather than treating views or follows as revenue. No private record or manufactured engagement is needed.
+
+### An optional commerce layer — Atmosphere Money
+
+[Atmosphere Money](https://atmosphere.money/) describes creator tips, memberships and purchases through approved apps. Its [developer overview](https://atmosphere.money/developers) advertises test payments and app compensation; its [docs page](https://atmosphere.money/docs) still says closed beta. No existing Offprint or Leaflet integration, API access, or live checkout has been verified. A better-than-Wattpad experience is a hypothesis: authors can start with free serial reading, optional support and a separate opt-in paid edition or event, while adaptation rights stay separately negotiated. Readers need not pay to finish the free story.
+
+Ask for one sandbox payment fixture only after the public reading-to-play handoff works: a fictional creator, an optional digital edition or tip, exact displayed charges and accepted allocation, a synthetic receipt, cancellation/refund test and reconciled net outcome. Under [ATM's current terms](https://atmosphere.money/terms) (effective December 12, 2026, v7), specific fee and gross allocation terms require acceptance; public revenue-agreement records can reveal exact relationships and allocations, financial details remain subject to separate privacy/processor rules, and a refund may add a correction rather than erase public records. The recipient remains responsible for applicable fulfillment, tax, refund and compliance obligations. ATM is a payment infrastructure layer, not escrow, rights clearance or a distribution contract. Keep payment and player-choice data separate, never publish payer identity without the required authorization, and avoid advance payment or fees for this prototype. Contact: [Atmosphere Money developer waitlist](https://atmosphere.money/waitlist/developers?source=footer) or [contact@atmosphere.money](mailto:contact@atmosphere.money). No signup, transaction, agreement or new spend has occurred.
+
+**The proposed ask:** would either team review a free, public-safe chapter-to-playable-proof link and tell us whether their current publication and subscription workflows support it? We'd welcome a short conversation in the new year, without any expectation of a holiday response. No partnership, account creation, test, or outreach has been completed. Participation is voluntary and unpaid unless separately agreed. Legal issue spotting is educational, not legal advice or clearance. No provider's endorsement is claimed.
+
 ## Invitation to the people doing this already
 
 Artists, independent distributors, open-source developers, self-hosters, and music platforms: we would welcome your perspective.
