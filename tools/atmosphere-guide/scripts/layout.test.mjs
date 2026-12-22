@@ -7,6 +7,7 @@ const routes = [
   { path: "/", selector: ".page", padding: [20, 20, 28, 40] },
   { path: "/field-notes/", selector: "main.field-notes-page", padding: [20, 20, 40, 40] },
   { path: "/field-notes/we-already-have-the-infrastructure/", selector: ".field-note-content", padding: [20, 20, 40, 40] },
+  { path: "/field-notes/an-artist-should-be-a-node-not-a-tenant/", selector: ".field-note-content", padding: [20, 20, 40, 40] },
 ];
 
 test("published Atmosphere layout uses the shared stylesheet and reflows", async (t) => {
@@ -31,6 +32,14 @@ test("published Atmosphere layout uses the shared stylesheet and reflows", async
           assert.equal(response?.status(), 200);
           assert.equal(css.status(), 200);
           await page.locator(selector).waitFor({ state: "visible" });
+          if (path.endsWith("an-artist-should-be-a-node-not-a-tenant/")) {
+            assert.ok(await page.locator("#from-page-to-play").isVisible(), "author pilot heading is present");
+            assert.equal(await page.locator('a[href="https://bsky.app/profile/did:plc:pgjkomf37an4czloay5zeth6"]').count(), 1);
+            assert.equal(await page.locator('a[href="https://bsky.app/profile/did:plc:btxrwcaeyodrap5mnjw2fvmz"]').count(), 1);
+          }
+          if (path === "/field-notes/") {
+            assert.equal(await page.locator('a[href="/field-notes/an-artist-should-be-a-node-not-a-tenant/#from-page-to-play"]').count(), 1);
+          }
           const layout = await page.evaluate(({ selector, article }) => {
             const container = document.querySelector(selector);
             const styles = getComputedStyle(container);
