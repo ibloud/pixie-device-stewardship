@@ -259,3 +259,9 @@ footer strong { max-width: 22ch; }
  .page header .brand { font-size:.9rem; }
  .page .theme-control { font-size:.9rem; }
 }
+
+/* Field Notes reading scale only. Root remains 112.5%; controls and guide are unchanged. */
+.field-note-content :is(p:not(.eyebrow),li,dd,blockquote){font-size:1.111111rem;line-height:1.7}
+.field-note-content .lead{font-size:1.25rem;line-height:1.7}
+.field-note-content h1{font-size:clamp(1.777778rem,calc(1.333333rem + 1.5vw),2.666667rem);line-height:1.2}
+.field-note-content h2:not(.field-note-card h2){font-size:clamp(1.777778rem,calc(1.555556rem + .85vw),2.222222rem);line-height:1.25}
