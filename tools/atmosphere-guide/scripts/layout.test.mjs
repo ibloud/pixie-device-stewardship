@@ -53,6 +53,7 @@ test("published Atmosphere layout uses the shared stylesheet and reflows", async
             };
             return {
               heading: Boolean(document.querySelector("h1")?.textContent.trim()),
+              type: article ? {title:parseFloat(getComputedStyle(container.querySelector("h1")).fontSize), body:parseFloat(getComputedStyle(p).fontSize), leading:parseFloat(getComputedStyle(p).lineHeight)/parseFloat(getComputedStyle(p).fontSize)} : null,
               client: document.documentElement.clientWidth,
               scroll: document.documentElement.scrollWidth,
               stylesheets: [...document.styleSheets].map(s => s.href && new URL(s.href).pathname),
@@ -66,6 +67,7 @@ test("published Atmosphere layout uses the shared stylesheet and reflows", async
             };
           }, { selector, article: selector === ".field-note-content" });
           assert.ok(layout.heading, "expected the route’s heading");
+          if(layout.type){assert.ok(layout.type.title>=31.99 && layout.type.title<=48.01);assert.ok(Math.abs(layout.type.body-20)<.01 && layout.type.leading>=1.65);}
           assert.ok(layout.scroll <= layout.client + 1, `horizontal overflow: ${layout.scroll}px in ${layout.client}px`);
           assert.deepEqual(layout.stylesheets, ["/assets/atmosphere.css"]);
           assert.equal(layout.inlineStyles, 0, "no page-specific style blocks");
