@@ -115,3 +115,9 @@ if (!css.includes("Shared Field Notes publication components")) {
   throw new Error("Generated shared stylesheet lacks Field Notes components.");
 }
 console.log("Field Notes publication verified: routes, titles, shared CSS, and local links/assets.");
+
+// Guard the actual emitted page, not just its editorial Markdown record.
+const supportCase = await readFile(path.join(client, "field-notes/what-are-we-asking-people-to-pay-for/index.html"), "utf8");
+for (const marker of ['id="subtitlekit-support"', 'href="#subtitlekit-support"', 'https://subtitlekit.com/en/support/', 'https://atmosphere.money/developers', 'A support card worth testing']) {
+  if (!supportCase.includes(marker)) throw new Error("Value-first support case is missing from the rendered Field Note: " + marker);
+}
